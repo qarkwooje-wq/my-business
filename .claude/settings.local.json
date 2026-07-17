@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"file:///var/folders/n4/000/T/tmpsample.jpg\" -o /dev/null)",
+      "Bash(git init *)",
+      "Bash(git branch *)",
+      "Bash(git add *)",
+      "Bash(git commit -m '초기 커밋: Door 거리 스냅 프로젝트 - 섹션 배경 개선, 필름 그레인 텍스처, 브랜드 디자인 완성 *)"
+    ]
+  }
+}

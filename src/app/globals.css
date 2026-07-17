@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ── Theme tokens ────────────────────────────────────
+ *  다시필름(가제) — 과거·현재·미래 스냅 리서치 프로젝트
+ *  웜톤 세피아(clay) + 딥 세이지(sage) + 피치 포인트(peach)
+ *  Century Studio류의 따뜻한 오프화이트 사진관 무드를 참고하되
+ *  차가운 AI 테크 느낌(파랑/보라/네온)은 배제.
+ * ──────────────────────────────────────────────────── */
+@theme {
+  /* Paper / ink — base surfaces & text */
+  --color-paper: #faf6f0;
+  --color-paper-soft: #f3ece1;
+  --color-ink: #2b2724;
+  --color-ink-soft: #6b5f52;
+  --color-ink-faint: #a89a89;
+
+  /* Clay — main brand (세피아 브라운) */
+  --color-clay-50: #f7f2ea;
+  --color-clay-100: #efe6d6;
+  --color-clay-200: #dfcbad;
+  --color-clay-300: #cbae85;
+  --color-clay-400: #ab8b62;
+  --color-clay-500: #8b6f47;
+  --color-clay-600: #6f5738;
+  --color-clay-700: #57432c;
+  --color-clay-800: #3e2f20;
+  --color-clay-900: #281f16;
+
+  /* Sage — sub brand (딥 세이지 그린) */
+  --color-sage-50: #eef2ef;
+  --color-sage-100: #dce6e0;
+  --color-sage-200: #b8ccc1;
+  --color-sage-300: #93b2a3;
+  --color-sage-400: #6e9885;
+  --color-sage-500: #4a5d53;
+  --color-sage-600: #3b4a42;
+  --color-sage-700: #2c3831;
+  --color-sage-800: #1d2621;
+  --color-sage-900: #0f130f;
+
+  /* Peach — point accent (은은한 미래의 빛), 텍스트로 사용 금지 */
+  --color-peach-50: #fdf3ec;
+  --color-peach-100: #fbe9dc;
+  --color-peach-300: #f0c7a4;
+  --color-peach-500: #e8a87c;
+  --color-peach-700: #c17f4f;
+
+  /* -- Font Family -- */
+  --font-display: var(--font-gowun-batang), "Nanum Myeongjo", "Noto Serif KR", serif;
+  --font-sans: var(--font-noto-sans-kr), "Apple SD Gothic Neo", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-accent: var(--font-eb-garamond), "Times New Roman", serif;
+
+  /* -- Animations -- */
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* =============================================================================
+   Base Styles
+   ============================================================================= */
+body {
+  @apply bg-paper text-ink antialiased;
+  position: relative;
+}
+
+/* 은은한 필름 그레인 — 종이/필름 질감을 위한 전역 노이즈 오버레이 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  @apply bg-peach-300 text-ink;
+}
